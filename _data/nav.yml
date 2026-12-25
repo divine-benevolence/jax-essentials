@@ -1,0 +1,45 @@
+- part: Start here
+  line: 0
+  pages:
+    - { title: Home, url: / }
+    - { title: The Big Picture, url: /big_picture }
+    - { title: "The Film", url: /video }
+    - { title: "The Periodic Table", url: /table }
+- part: One function
+  line: 1
+  pages:
+    - { n: 1, title: Arrays that never change, url: /01_arrays, tease: "NumPy's interface, with one rule that everything else rests on." }
+    - { n: 2, title: Tracing, url: /02_tracing, tease: "JAX runs your function once, on shapes instead of numbers." }
+    - { n: 3, title: jit, url: /03_jit, tease: "Compile once per shape, then skip Python." }
+    - { n: 4, title: grad, url: /04_grad, tease: "A function in, its derivative out, as another function." }
+    - { n: 5, title: vmap, url: /05_vmap, tease: "Write it for one example, run it on a batch." }
+    - { n: 6, title: Randomness, url: /06_random, tease: "Keys you hold in your hand, not a hidden state." }
+- part: A whole program
+  line: 2
+  pages:
+    - { n: 7, title: Control flow, url: /07_control_flow, tease: "cond, scan and while_loop, and when plain Python is right." }
+    - { n: 8, title: Pytrees, url: /08_pytrees, tease: "Nested containers of arrays, treated as one value." }
+    - { n: 9, title: A training loop, url: /09_training, tease: "One pure step function, from scratch." }
+    - { n: 10, title: Flax NNX and Optax, url: /10_flax, tease: "Modules, optimizers and checkpoints on top of the same idea." }
+    - { n: 11, title: Debugging, url: /11_debugging, tease: "What the errors mean, and the switches that find NaNs." }
+- part: Down to the machine
+  line: 3
+  pages:
+    - { n: 12, title: XLA and StableHLO, url: /12_xla, tease: "From jaxpr to fused machine code, one listing at a time." }
+    - { n: 13, title: Precision, url: /13_precision, tease: "bfloat16, FP8 and FP4, and an int8 matmul by hand." }
+    - { n: 14, title: Speed and memory, url: /14_performance, tease: "Measure it properly, donate, rematerialize." }
+- part: Many devices
+  line: 4
+  pages:
+    - { n: 15, title: Sharding, url: /15_sharding, tease: "Say where an array lives. The compiler adds the messages." }
+    - { n: 16, title: shard_map and collectives, url: /16_shard_map, tease: "Write the program of one device yourself." }
+    - { n: 17, title: Your own kernels, url: /17_kernels, tease: "Pallas and the foreign function interface." }
+    - { n: 18, title: Export and serving, url: /18_export, tease: "A StableHLO file that outlives your Python." }
+- part: Reference
+  line: 5
+  pages:
+    - { n: A, title: Coming from PyTorch, url: /a_from_pytorch, tease: "The same twelve tasks, side by side." }
+    - { n: B, title: What changed lately, url: /b_versions, tease: "JAX 0.8 to 0.12, and which tutorials are out of date." }
+    - { title: All labs, url: /labs }
+    - { title: Glossary, url: /glossary }
+    - { title: Sources & Further Reading, url: /sources }

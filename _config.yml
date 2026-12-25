@@ -1,0 +1,25 @@
+title: "JAX Essentials"
+description: "JAX from one pure function to thousands of chips. Tracing, jit, grad and vmap; Flax NNX and Optax; XLA, precision, sharding, Pallas and export. Every example was run on JAX 0.12.1, with live labs, a film, and a periodic table of the API."
+baseurl: "/jax-essentials"
+url: "https://divine-benevolence.github.io"
+repo: "https://github.com/divine-benevolence/jax-essentials"
+edition: "December 2026"
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+plugins:
+  - jekyll-sitemap
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+include:
+  - README.md
+exclude:
+  - tools/
+  - vendor/
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - CLAUDE.md

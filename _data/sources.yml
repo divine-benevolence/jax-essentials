@@ -1,0 +1,63 @@
+jax-101: {"title": "JAX 101: expressing computations", "url": "https://docs.jax.dev/en/latest/101/index.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+jax-gotchas: {"title": "JAX: the sharp bits", "url": "https://docs.jax.dev/en/latest/notebooks/Common_Gotchas_in_JAX.html", "by": "JAX developers", "kind": "JAX documentation"}
+jax-async: {"title": "Asynchronous dispatch", "url": "https://docs.jax.dev/en/latest/async_dispatch.html", "by": "JAX developers", "kind": "JAX documentation"}
+jax-at: {"title": "jax.numpy.ndarray.at", "url": "https://docs.jax.dev/en/latest/_autosummary/jax.numpy.ndarray.at.html", "by": "JAX developers", "kind": "JAX documentation"}
+jax-jaxpr: {"title": "The jaxpr language", "url": "https://docs.jax.dev/en/latest/jaxpr.html", "by": "JAX developers", "kind": "JAX documentation"}
+autodidax: {"title": "Autodidax: JAX core from scratch", "url": "https://docs.jax.dev/en/latest/autodidax.html", "by": "JAX developers", "kind": "JAX documentation"}
+jax-errors: {"title": "JAX errors", "url": "https://docs.jax.dev/en/latest/errors.html", "by": "JAX developers", "kind": "JAX documentation"}
+jax-jit: {"title": "Compiling with jit", "url": "https://docs.jax.dev/en/latest/201/jit.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+jax-cache: {"title": "Persistent compilation cache", "url": "https://docs.jax.dev/en/latest/501/compilation-cache.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+jax-autodiff: {"title": "Automatic differentiation", "url": "https://docs.jax.dev/en/latest/automatic-differentiation.html", "by": "JAX developers", "kind": "JAX documentation"}
+jax-cookbook: {"title": "The autodiff cookbook", "url": "https://docs.jax.dev/en/latest/301/cookbook.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+jax-custom: {"title": "Custom derivative rules", "url": "https://docs.jax.dev/en/latest/301/custom-jvp-vjp.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+jax-vmap: {"title": "Automatic vectorization", "url": "https://docs.jax.dev/en/latest/automatic-vectorization.html", "by": "JAX developers", "kind": "JAX documentation"}
+jax-random: {"title": "Pseudorandom numbers", "url": "https://docs.jax.dev/en/latest/101/random.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+jax-prng-design: {"title": "JAX PRNG design", "url": "https://docs.jax.dev/en/latest/jep/263-prng.html", "by": "JAX developers", "kind": "JAX documentation"}
+jax-control: {"title": "Control flow", "url": "https://docs.jax.dev/en/latest/201/control-flow.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+jax-pytrees: {"title": "Pytrees", "url": "https://docs.jax.dev/en/latest/101/pytrees.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+jax-donate: {"title": "Buffer donation", "url": "https://docs.jax.dev/en/latest/buffer_donation.html", "by": "JAX developers", "kind": "JAX documentation"}
+jax-refs: {"title": "Autodiff with refs, and refs in JAX 101", "url": "https://docs.jax.dev/en/latest/301/refs.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+jax-debugging: {"title": "Debugging runtime values", "url": "https://docs.jax.dev/en/latest/201/debugging.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+jax-aot: {"title": "Ahead-of-time lowering and compilation", "url": "https://docs.jax.dev/en/latest/201/aot.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+jax-dtypes: {"title": "Numerical precision", "url": "https://docs.jax.dev/en/latest/201/precision.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+jax-bench: {"title": "Benchmarking JAX code", "url": "https://docs.jax.dev/en/latest/benchmarking.html", "by": "JAX developers", "kind": "JAX documentation"}
+jax-profiling: {"title": "Profiling computation", "url": "https://docs.jax.dev/en/latest/201/profiling.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+jax-remat: {"title": "Gradient checkpointing with jax.checkpoint", "url": "https://docs.jax.dev/en/latest/301/remat.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+jax-gpu-mem: {"title": "GPU memory allocation", "url": "https://docs.jax.dev/en/latest/201/gpu-memory.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+jax-sharding: {"title": "Sharding", "url": "https://docs.jax.dev/en/latest/201/sharding.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+jax-explicit: {"title": "Autodiff and sharding", "url": "https://docs.jax.dev/en/latest/301/sharding-ad.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+jax-shard-map: {"title": "Per-device programming with shard_map", "url": "https://docs.jax.dev/en/latest/201/shard-map.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+jax-pallas: {"title": "Pallas", "url": "https://docs.jax.dev/en/latest/401/pallas.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+jax-ffi: {"title": "Foreign function interface", "url": "https://docs.jax.dev/en/latest/401/ffi.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+jax-export: {"title": "Exporting and serializing", "url": "https://docs.jax.dev/en/latest/501/export.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+jax-changelog: {"title": "JAX changelog", "url": "https://github.com/jax-ml/jax/blob/main/CHANGELOG.md", "by": "JAX developers", "year": 2026, "kind": "Repositories and release notes", "note": "Read on 25 December 2026, up to version 0.12.2."}
+jax-changelog-old: {"title": "JAX: newly documented features", "url": "https://docs.jax.dev/en/latest/whats-new.html", "by": "JAX developers", "year": 2026, "kind": "JAX documentation"}
+flax-docs: {"title": "Flax NNX documentation", "url": "https://flax.readthedocs.io/", "by": "Google", "year": 2026, "kind": "Libraries around JAX"}
+flax-repo: {"title": "google/flax", "url": "https://github.com/google/flax", "by": "Google", "year": 2026, "kind": "Repositories and release notes", "note": "The import error on JAX 0.12.2 was found by running it."}
+optax-docs: {"title": "Optax documentation", "url": "https://optax.readthedocs.io/", "by": "Google DeepMind", "year": 2026, "kind": "Libraries around JAX"}
+orbax-docs: {"title": "Orbax checkpointing", "url": "https://orbax.readthedocs.io/", "by": "Google", "year": 2026, "kind": "Libraries around JAX"}
+orbax-export: {"title": "Orbax Export", "url": "https://github.com/google/orbax", "by": "Google", "year": 2026, "kind": "Repositories and release notes"}
+torchax: {"title": "torchax: PyTorch on JAX", "url": "https://github.com/google/torchax", "by": "Google", "year": 2026, "kind": "Repositories and release notes"}
+ml-dtypes: {"title": "ml_dtypes: bfloat16, FP8 and small integers for NumPy", "url": "https://github.com/jax-ml/ml_dtypes", "by": "JAX developers", "year": 2026, "kind": "Repositories and release notes"}
+torch-func: {"title": "torch.func", "url": "https://docs.pytorch.org/docs/stable/func.html", "by": "PyTorch", "kind": "Libraries around JAX"}
+numpy-2: {"title": "NumPy documentation", "url": "https://numpy.org/doc/stable/", "by": "NumPy developers", "kind": "Libraries around JAX"}
+digits-data: {"title": "Optical recognition of handwritten digits", "url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits", "by": "Alpaydin and Kaynak", "year": 1998, "kind": "Data"}
+xla-arch: {"title": "XLA architecture", "url": "https://openxla.org/xla/architecture", "by": "OpenXLA", "kind": "Compilers"}
+xla-ops: {"title": "XLA operation semantics", "url": "https://openxla.org/xla/operation_semantics", "by": "OpenXLA", "kind": "Compilers"}
+openxla: {"title": "openxla/xla", "url": "https://github.com/openxla/xla", "by": "OpenXLA", "year": 2026, "kind": "Compilers"}
+stablehlo-spec: {"title": "StableHLO specification", "url": "https://github.com/openxla/stablehlo/blob/main/docs/spec.md", "by": "OpenXLA", "kind": "Compilers"}
+stablehlo-compat: {"title": "StableHLO compatibility", "url": "https://github.com/openxla/stablehlo/blob/main/docs/compatibility.md", "by": "OpenXLA", "kind": "Compilers"}
+shardy: {"title": "Shardy: an MLIR-based partitioning system", "url": "https://github.com/openxla/shardy", "by": "OpenXLA", "year": 2026, "kind": "Compilers"}
+jax-scaling-book: {"title": "How to Scale Your Model", "url": "https://jax-ml.github.io/scaling-book/", "by": "Austin and others, Google DeepMind", "year": 2025, "kind": "Books"}
+jax-paper: {"title": "Compiling machine learning programs via high-level tracing", "url": "https://mlsys.org/Conferences/doc/2018/146.pdf", "by": "Frostig, Johnson and Leary", "year": 2018, "kind": "Papers"}
+gspmd-paper: {"title": "GSPMD: general and scalable parallelization for ML computation graphs", "url": "https://arxiv.org/abs/2105.04663", "by": "Xu and others", "year": 2021, "kind": "Papers"}
+threefry: {"title": "Parallel random numbers: as easy as 1, 2, 3", "url": "https://doi.org/10.1145/2063384.2063405", "by": "Salmon and others", "year": 2011, "kind": "Papers"}
+ste-paper: {"title": "Estimating or propagating gradients through stochastic neurons", "url": "https://arxiv.org/abs/1308.3432", "by": "Bengio, Léonard and Courville", "year": 2013, "kind": "Papers"}
+dp-sgd: {"title": "Deep learning with differential privacy", "url": "https://arxiv.org/abs/1607.00133", "by": "Abadi and others", "year": 2016, "kind": "Papers"}
+bf16-paper: {"title": "A study of bfloat16 for deep learning training", "url": "https://arxiv.org/abs/1905.12322", "by": "Kalamkar and others", "year": 2019, "kind": "Papers"}
+fp8-paper: {"title": "FP8 formats for deep learning", "url": "https://arxiv.org/abs/2209.05433", "by": "Micikevicius and others", "year": 2022, "kind": "Papers"}
+ocp-mx: {"title": "Microscaling data formats for deep learning", "url": "https://arxiv.org/abs/2310.10537", "by": "Rouhani and others", "year": 2023, "kind": "Papers"}
+checkpoint-paper: {"title": "Training deep nets with sublinear memory cost", "url": "https://arxiv.org/abs/1604.06174", "by": "Chen and others", "year": 2016, "kind": "Papers"}
+ring-attention: {"title": "Ring attention with blockwise transformers for near-infinite context", "url": "https://arxiv.org/abs/2310.01889", "by": "Liu, Zaharia and Abbeel", "year": 2023, "kind": "Papers"}
+flash-attention: {"title": "FlashAttention", "url": "https://arxiv.org/abs/2205.14135", "by": "Dao and others", "year": 2022, "kind": "Papers"}
+jacquard: {"title": "Jacquard machine", "url": "https://en.wikipedia.org/wiki/Jacquard_machine", "by": "Wikipedia", "kind": "Background"}

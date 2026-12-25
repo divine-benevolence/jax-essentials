@@ -1,0 +1,14 @@
+short: JAX
+brand: JAX Essentials
+key: jx
+default_theme: day
+themes: [[day, Linen], [sepia, Sepia], [night, Night], [signature, Indigo vat], [blueprint, Blueprint], [phosphor, Phosphor], [amber, Amber], [neon, Neon]]
+fonts: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+prose_a: Literata
+prose_b: Bricolage
+prev: Previous
+next: Next
+ten_title: Told to a ten-year-old
+search_hint: "Search: jaxpr, vmap, donate, sharding, NNX…"
+glossary_url: /glossary
+colophon: "Set in Bricolage Grotesque and Literata. Examples with an output below them were run on JAX 0.12.1, Flax 0.12.12 and Optax 0.2.9, on an ordinary processor that JAX was told to treat as eight devices where the page needs more than one."

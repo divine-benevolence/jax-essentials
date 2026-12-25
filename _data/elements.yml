@@ -1,0 +1,95 @@
+prelude: |
+  import jax; jax.config.update("jax_num_cpu_devices", 8)
+  import jax.numpy as jnp, numpy as np
+  from jax import P, lax
+cats:
+  - { id: fn, name: "Function in, function out" }
+  - { id: op, name: "Operation on arrays" }
+  - { id: st, name: "Structure and placement" }
+  - { id: co, name: "Communication" }
+  - { id: cp, name: "Compiler and kernels" }
+  - { id: lo, name: "Looking inside" }
+groups:
+  - { name: Arrays }
+  - { name: Transform }
+  - { name: Autodiff }
+  - { name: Control flow }
+  - { name: Random }
+  - { name: Pytrees }
+  - { name: Precision }
+  - { name: Compile }
+  - { name: Sharding }
+  - { name: Collectives }
+  - { name: Kernels, export }
+  - { name: Debugging }
+els:
+  - { s: Ar, name: jnp.array, g: 0, c: op, u: /01_arrays, d: "Makes an array on the default device. 32 bits unless you allow 64.", x: "x = jnp.array([1.5, 2.5])\nprint(x.dtype, x.device)" }
+  - { s: At, name: x.at, g: 0, c: op, u: /01_arrays, d: "An update that returns a new array. Repeated indexes add up.", x: "x = jnp.zeros(4)\nprint(x.at[jnp.array([1, 1, 2])].add(1.0))" }
+  - { s: Wh, name: jnp.where, g: 0, c: op, u: /02_tracing, d: "Chooses per element. Both sides are computed.", x: "x = jnp.array([-1.0, 2.0])\nprint(jnp.where(x > 0, x, 0.0))" }
+  - { s: Ei, name: jnp.einsum, g: 0, c: op, u: /05_vmap, d: "One string for any product of arrays.", x: "a, b = jnp.ones((2, 3, 4)), jnp.ones((2, 4, 5))\nprint(jnp.einsum('bij,bjk->bik', a, b).shape)" }
+  - { s: Dp, name: device_put, g: 0, c: st, u: /15_sharding, d: "Moves an array to a device, or spreads it over several.", x: "x = jax.device_put(jnp.ones(3), jax.devices()[1])\nprint(x.device)" }
+  - { s: Bu, name: block_until_ready, g: 0, c: lo, u: /01_arrays, d: "Waits until the numbers are there. Needed before you stop a clock.", x: "x = jnp.ones((500, 500)) @ jnp.ones((500, 500))\nprint(x.block_until_ready()[0, 0])" }
+  - { s: Rf, name: new_ref, g: 0, c: op, u: /09_training, d: "A box that holds an array and can be written to, also inside jit.", x: "r = jax.new_ref(jnp.zeros(3))\nr[1] = 5.0\nprint(r[...])" }
+  - { s: Ji, name: jit, g: 1, c: fn, u: /03_jit, d: "Traces once per shape, compiles, and keeps the program.", x: "f = jax.jit(lambda x: x * 2)\nf(jnp.ones(3)); f(jnp.zeros(3)); f(jnp.ones(4))\nprint(f._cache_size(), 'programs')" }
+  - { s: Vm, name: vmap, g: 1, c: fn, u: /05_vmap, d: "The batched version of a function written for one example.", x: "dot = lambda a, b: a @ b\nprint(jax.vmap(dot, (None, 0))(jnp.arange(3.0), jnp.eye(3)))" }
+  - { s: Gr, name: grad, g: 1, c: fn, u: /04_grad, d: "The derivative of a function with one number as its result.", x: "print(jax.grad(jnp.tanh)(0.5))" }
+  - { s: Sm, name: shard_map, g: 1, c: fn, u: /16_shard_map, d: "Runs a function once per device, on the local piece.", x: "m = jax.make_mesh((4,), ('i',))\nx = jax.device_put(jnp.arange(8.0), jax.NamedSharding(m, P('i')))\nprint(jax.shard_map(lambda v: v - v.mean(), mesh=m, out_specs=P('i'))(x))" }
+  - { s: Pm, name: pmap, g: 1, c: fn, u: /b_versions, d: "The oldest way to use several devices. Now a thin layer over jit and shard_map.", x: "print(jax.pmap(lambda x: x ** 2)(jnp.arange(8.0)))" }
+  - { s: Ck, name: checkpoint, g: 1, c: fn, u: /14_performance, d: "Forget intermediate values and compute them again on the way back. Also called remat.", x: "f = jax.checkpoint(lambda x: jnp.sin(jnp.sin(x)))\nprint(jax.grad(f)(1.0))" }
+  - { s: Vg, name: value_and_grad, g: 2, c: fn, u: /04_grad, d: "Loss and gradient in one pass.", x: "print(jax.value_and_grad(lambda x: x ** 3)(2.0))" }
+  - { s: Jv, name: jvp, g: 2, c: fn, u: /04_grad, d: "Pushes a small change forwards through a function.", x: "print(jax.jvp(jnp.sin, (0.0,), (1.0,)))" }
+  - { s: Vj, name: vjp, g: 2, c: fn, u: /04_grad, d: "Pulls a sensitivity backwards through a function.", x: "y, back = jax.vjp(lambda a, b: a * b, 3.0, 4.0)\nprint(y, back(1.0))" }
+  - { s: Jr, name: jacrev, g: 2, c: fn, u: /04_grad, d: "The full table of derivatives, one row per output, by reverse mode.", x: "print(jax.jacrev(lambda x: x ** 2)(jnp.array([1.0, 2.0])))" }
+  - { s: He, name: hessian, g: 2, c: fn, u: /04_grad, d: "All second derivatives. Forward mode over reverse mode.", x: "print(jax.hessian(lambda x: x[0] ** 2 * x[1])(jnp.array([1.0, 2.0])))" }
+  - { s: Cv, name: custom_vjp, g: 2, c: fn, u: /04_grad, d: "Your own derivative rule, for example straight through a rounding.", x: "f = jax.custom_vjp(lambda x: jnp.round(x))\nf.defvjp(lambda x: (jnp.round(x), None), lambda _, g: (g,))\nprint(f(1.4), jax.grad(f)(1.4))" }
+  - { s: Sg, name: stop_gradient, g: 2, c: op, u: /a_from_pytorch, d: "The identity on the way forward, zero on the way back.", x: "print(jax.grad(lambda x: x * lax.stop_gradient(x))(3.0))" }
+  - { s: Cd, name: lax.cond, g: 3, c: op, u: /07_control_flow, d: "Runs one of two branches, chosen by a value on the device.", x: "print(lax.cond(True, lambda x: x + 1, lambda x: x - 1, 10))" }
+  - { s: Sw, name: lax.switch, g: 3, c: op, u: /07_control_flow, d: "One of many branches, chosen by an integer.", x: "print(lax.switch(2, [lambda x: x, lambda x: -x, lambda x: x * x], 7))" }
+  - { s: Sc, name: lax.scan, g: 3, c: op, u: /07_control_flow, d: "A loop with a memory, compiled once. The way to run many equal layers.", x: "print(lax.scan(lambda c, x: (c + x, c), 0, jnp.arange(1, 5)))" }
+  - { s: Wl, name: while_loop, g: 3, c: op, u: /07_control_flow, d: "Runs until a condition fails. No reverse-mode gradient.", x: "print(lax.while_loop(lambda x: x < 100, lambda x: x * 3, 1))" }
+  - { s: Fo, name: fori_loop, g: 3, c: op, u: /07_control_flow, d: "A counting loop. Becomes a scan if the count is known.", x: "print(lax.fori_loop(0, 5, lambda i, s: s + i, 0))" }
+  - { s: Mp, name: lax.map, g: 3, c: op, u: /05_vmap, d: "Applies a function to slices, in portions if you give a batch size. Saves memory compared with vmap.", x: "print(lax.map(lambda x: x ** 2, jnp.arange(6), batch_size=2))" }
+  - { s: As, name: associative_scan, g: 3, c: op, u: /07_control_flow, d: "Running totals in parallel, in a logarithmic number of steps.", x: "print(lax.associative_scan(jnp.maximum, jnp.array([3, 1, 4, 1, 5])))" }
+  - { s: Ky, name: random.key, g: 4, c: op, u: /06_random, d: "Makes a key from a seed. The whole random state is in it.", x: "k = jax.random.key(0)\nprint(k.dtype, jax.random.uniform(k))" }
+  - { s: Sp, name: random.split, g: 4, c: op, u: /06_random, d: "New keys from an old one. Then do not use the old one again.", x: "a, b = jax.random.split(jax.random.key(0))\nprint(jax.random.uniform(a), jax.random.uniform(b))" }
+  - { s: Fi, name: fold_in, g: 4, c: op, u: /06_random, d: "A key for a step number or an index, without carrying anything along.", x: "k = jax.random.key(0)\nprint([float(jax.random.uniform(jax.random.fold_in(k, i)).round(3)) for i in range(3)])" }
+  - { s: Nm, name: random.normal, g: 4, c: op, u: /06_random, d: "Bell-curve numbers. In 32 bits they end near 5.3 unless you ask for mode='high'.", x: "x = jax.random.normal(jax.random.key(0), (100000,))\nprint(x.mean().round(3), x.std().round(3))" }
+  - { s: Ca, name: random.categorical, g: 4, c: op, u: /06_random, d: "Draws an index from unnormalized log-probabilities. This is how a language model picks a token.", x: "logits = jnp.log(jnp.array([0.7, 0.2, 0.1]))\nprint(jnp.bincount(jax.random.categorical(jax.random.key(0), logits, shape=(1000,))))" }
+  - { s: Tm, name: tree.map, g: 5, c: st, u: /08_pytrees, d: "Applies a function to every leaf of one or more trees.", x: "print(jax.tree.map(lambda a, b: a + b, {'w': 1, 'b': (2, 3)}, {'w': 10, 'b': (20, 30)}))" }
+  - { s: Tl, name: tree.leaves, g: 5, c: st, u: /08_pytrees, d: "All arrays of a nest in a flat list.", x: "print(jax.tree.leaves({'b': 2, 'a': [1, None]}))" }
+  - { s: Tf, name: tree.flatten, g: 5, c: st, u: /08_pytrees, d: "Leaves and structure, separately. tree.unflatten reverses it.", x: "leaves, tree = jax.tree.flatten((1, [2, 3]))\nprint(leaves, tree)" }
+  - { s: Tp, name: map_with_path, g: 5, c: st, u: /08_pytrees, d: "Like tree.map, but the function also learns where the leaf sits.", x: "f = lambda p, x: jax.tree_util.keystr(p)\nprint(jax.tree.map_with_path(f, {'layer': [1, 2]}))" }
+  - { s: Rd, name: register_dataclass, g: 5, c: st, u: /08_pytrees, d: "Turns your own class into a pytree.", x: "from dataclasses import dataclass\n@jax.tree_util.register_dataclass\n@dataclass\nclass Point:\n    x: float; y: float\nprint(jax.tree.map(lambda v: v * 2, Point(1.0, 2.0)))" }
+  - { s: Bf, name: bfloat16, g: 6, c: op, u: /13_precision, d: "The range of float32 in 16 bits. The usual type for training.", x: "print(jnp.array([1.0, 1.005, 1.01], jnp.bfloat16))" }
+  - { s: F8, name: float8_e4m3fn, g: 6, c: op, u: /13_precision, d: "Eight bits, largest value 448. Needs a scale.", x: "print(jnp.array([0.3, 100.0, 447.0], jnp.float8_e4m3fn))" }
+  - { s: I4, name: int4, g: 6, c: op, u: /13_precision, d: "Sixteen values, from -8 to 7. For weights.", x: "x = jnp.array([-8, 3, 7], jnp.int4)\nprint(x, x.dtype)" }
+  - { s: Pe, name: preferred_element_type, g: 6, c: op, u: /13_precision, d: "Multiply small, add up large.", x: "a = jnp.full((1, 300), 100, jnp.int8)\nprint(jnp.matmul(a, a.T, preferred_element_type=jnp.int32), jnp.matmul(a, a.T))" }
+  - { s: Mt, name: default_matmul_precision, g: 6, c: op, u: /14_performance, d: "How accurately matrix products are computed. On TPUs the default is bfloat16.", x: "with jax.default_matmul_precision('float32'):\n    print(jnp.ones((2, 2)) @ jnp.ones((2, 2)))" }
+  - { s: X6, name: enable_x64, g: 6, c: op, u: /01_arrays, d: "Allows 64-bit types, here for one block.", x: "with jax.enable_x64(True):\n    print(jnp.arange(2.0).dtype)" }
+  - { s: Lo, name: lower, g: 7, c: cp, u: /12_xla, d: "Traces and stops at StableHLO, before the compiler.", x: "print(jax.jit(jnp.sin).lower(1.0).as_text().count('stablehlo'), 'operation')" }
+  - { s: Co, name: compile, g: 7, c: cp, u: /12_xla, d: "Compiles ahead of time and hands you the program.", x: "c = jax.jit(lambda x: x @ x).lower(jnp.ones((64, 64))).compile()\nprint(c.cost_analysis()['flops'])" }
+  - { s: Ma, name: memory_analysis, g: 7, c: lo, u: /12_xla, d: "How many bytes a compiled program needs, without running it.", x: "c = jax.jit(lambda x: (x @ x) @ x).lower(jnp.ones((64, 64))).compile()\nprint(c.memory_analysis().temp_size_in_bytes)" }
+  - { s: Es, name: eval_shape, g: 7, c: lo, u: /02_tracing, d: "Shapes and types of the result. Nothing is computed.", x: "s = jax.ShapeDtypeStruct((70_000, 70_000), jnp.float32)\nprint(jax.eval_shape(lambda x: x @ x, s))" }
+  - { s: Do, name: donate_argnums, g: 7, c: cp, u: /09_training, d: "The result may use the memory of the argument.", x: "f = jax.jit(lambda x: x + 1, donate_argnums=0)\nx = jnp.ones(3); y = f(x)\nprint(x.is_deleted())" }
+  - { s: Ms, name: make_mesh, g: 8, c: st, u: /15_sharding, d: "Arranges the devices in a grid with named axes.", x: "print(jax.make_mesh((4, 2), ('data', 'model')))" }
+  - { s: P, name: PartitionSpec, g: 8, c: st, u: /15_sharding, d: "Which axis of an array is cut along which axis of the mesh.", x: "print(P('data', None, ('model', 'data')))" }
+  - { s: Ns, name: NamedSharding, g: 8, c: st, u: /15_sharding, d: "A mesh and a PartitionSpec together: where every piece lives.", x: "s = jax.NamedSharding(jax.make_mesh((8,), ('i',)), P('i'))\nprint(s.shard_shape((64, 3)))" }
+  - { s: Rs, name: reshard, g: 8, c: co, u: /15_sharding, d: "Changes how an array is spread, inside or outside jit.", x: "m = jax.make_mesh((8,), ('i',))\nwith jax.set_mesh(m):\n    x = jax.device_put(jnp.ones((8, 8)), P('i', None))\n    print(jax.typeof(jax.reshard(x, P(None, 'i'))))" }
+  - { s: Ty, name: typeof, g: 8, c: lo, u: /15_sharding, d: "The type of an array, with its sharding.", x: "x = jax.device_put(jnp.ones((8, 2)), jax.NamedSharding(jax.make_mesh((4,), ('i',)), P('i')))\nprint(jax.typeof(x))" }
+  - { s: Vz, name: visualize_sharding, g: 8, c: lo, u: /15_sharding, d: "Draws which device holds which part.", x: "x = jax.device_put(jnp.ones((4, 4)), jax.NamedSharding(jax.make_mesh((2, 2), ('a', 'b')), P('a', 'b')))\njax.debug.visualize_array_sharding(x)" }
+  - { s: Ps, name: psum, g: 9, c: co, u: /16_shard_map, d: "Adds up over all devices, and everyone gets the total.", x: "print(jax.vmap(lambda x: lax.psum(x, 'i'), axis_name='i')(jnp.arange(4)))" }
+  - { s: Ag, name: all_gather, g: 9, c: co, u: /16_shard_map, d: "Everyone gets everyone's piece.", x: "print(jax.vmap(lambda x: lax.all_gather(x, 'i'), axis_name='i')(jnp.arange(3)))" }
+  - { s: Pp, name: ppermute, g: 9, c: co, u: /16_shard_map, d: "Everyone passes a piece to one other device.", x: "ring = [(i, (i + 1) % 4) for i in range(4)]\nprint(jax.vmap(lambda x: lax.ppermute(x, 'i', ring), axis_name='i')(jnp.arange(4)))" }
+  - { s: Aa, name: all_to_all, g: 9, c: co, u: /16_shard_map, d: "Everyone sends a different piece to everyone. A transpose across devices.", x: "x = jnp.arange(9).reshape(3, 3)\nprint(jax.vmap(lambda r: lax.all_to_all(r, 'i', 0, 0, tiled=True), axis_name='i')(x))" }
+  - { s: Ss, name: psum_scatter, g: 9, c: co, u: /16_shard_map, d: "Adds up, and leaves each device with one piece of the total.", x: "x = jnp.arange(9).reshape(3, 3)\nprint(jax.vmap(lambda r: lax.psum_scatter(r, 'i', tiled=True), axis_name='i')(x).ravel())" }
+  - { s: Pa, name: pallas_call, g: 10, c: cp, u: /17_kernels, d: "Runs a kernel that you wrote in Python, block by block.", x: "import jax.pallas as pl\ndef k(x, o): o[...] = x[...] * 2\nprint(pl.pallas_call(k, out_shape=jax.ShapeDtypeStruct((4,), jnp.float32), interpret=True)(jnp.arange(4.0)))" }
+  - { s: Ff, name: ffi_call, g: 10, c: cp, u: /17_kernels, d: "Calls compiled C++ or CUDA code from inside a jitted program.", norun: true, x: "jax.ffi.register_ffi_target('rms_norm', jax.ffi.pycapsule(lib.RmsNorm), platform='cpu')\njax.ffi.ffi_call('rms_norm', out_type)(x)" }
+  - { s: Pc, name: pure_callback, g: 10, c: cp, u: /17_kernels, d: "Leaves the compiled program, runs Python, comes back.", x: "f = jax.jit(lambda x: jax.pure_callback(lambda v: np.sort(v), x, x))\nprint(f(jnp.array([3, 1, 2])))" }
+  - { s: Ex, name: export, g: 10, c: cp, u: /18_export, d: "Writes a function as versioned StableHLO that needs none of your code.", x: "from jax import export\ne = export.export(jax.jit(jnp.tanh))(jax.ShapeDtypeStruct((3,), jnp.float32))\nprint(export.deserialize(e.serialize()).call(jnp.ones(3)))" }
+  - { s: Sy, name: symbolic_shape, g: 10, c: cp, u: /18_export, d: "Leaves sizes open in an exported program.", x: "from jax import export\nprint(export.symbolic_shape('batch, 2*n, 3'))" }
+  - { s: Mj, name: make_jaxpr, g: 11, c: lo, u: /02_tracing, d: "Shows what JAX saw when it traced your function.", x: "print(jax.make_jaxpr(lambda x: x * 2 + 1)(1.0))" }
+  - { s: Db, name: debug.print, g: 11, c: lo, u: /11_debugging, d: "Prints values from inside a compiled program.", x: "jax.jit(lambda x: jax.debug.print('x = {}', x))(jnp.arange(3))\njax.effects_barrier()" }
+  - { s: Na, name: debug_nans, g: 11, c: lo, u: /11_debugging, d: "Stops at the operation that produced the first nan.", x: "try:\n    with jax.debug_nans(True): jnp.log(-1.0)\nexcept FloatingPointError as e: print(e)" }
+  - { s: Kr, name: debug_key_reuse, g: 11, c: lo, u: /06_random, d: "Turns the double use of a random key into an error.", x: "k = jax.random.key(0)\ntry:\n    with jax.debug_key_reuse(True): jax.random.normal(k); jax.random.normal(k)\nexcept jax.errors.KeyReuseError: print('key used twice')" }
+  - { s: Dj, name: disable_jit, g: 11, c: lo, u: /11_debugging, d: "Runs jitted functions step by step, so that print and debuggers work.", x: "with jax.disable_jit():\n    jax.jit(lambda x: print('x is', x))(jnp.arange(2))" }
+  - { s: Cf, name: checkify, g: 11, c: lo, u: /11_debugging, d: "Carries error values out of compiled code: bad indexes, division by zero, your own checks.", x: "from jax.experimental import checkify\nf = checkify.checkify(lambda x, y: x / y, errors=checkify.float_checks)\nprint(f(jnp.ones(()), jnp.zeros(()))[0].get().splitlines()[0])" }

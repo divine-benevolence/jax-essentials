@@ -1,0 +1,45 @@
+- {"t": "Tracing", "d": "Running a Python function once with stand-ins for arrays, to write down the operations.", "u": "/02_tracing", "a": ["traced", "trace"]}
+- {"t": "Tracer", "d": "A stand-in for an array. It knows shape and type, but no numbers.", "u": "/02_tracing", "a": ["tracers"]}
+- {"t": "Jaxpr", "d": "The list of primitive operations that tracing produces. JAX's own small language.", "u": "/02_tracing"}
+- {"t": "Primitive", "d": "One of the basic operations that JAX knows how to compute, differentiate and batch.", "u": "/02_tracing", "a": ["primitives"]}
+- {"t": "Pure function", "d": "A function whose result depends only on its arguments and that changes nothing else.", "u": "/02_tracing", "a": ["pure functions"]}
+- {"t": "Immutable", "d": "Never changed after it was made. An update gives a new array.", "u": "/01_arrays"}
+- {"t": "Asynchronous dispatch", "d": "JAX hands work to the device and returns at once. The numbers arrive later.", "u": "/01_arrays"}
+- {"t": "Weakly typed", "d": "A plain Python number takes on the type of the array it meets.", "u": "/01_arrays"}
+- {"t": "Cache key", "d": "What decides whether a compiled program can be reused: function, shapes, types, tree structure, static values.", "u": "/03_jit"}
+- {"t": "Static argument", "d": "An argument whose value is known while tracing and becomes part of the cache key.", "u": "/03_jit", "a": ["static arguments"]}
+- {"t": "Bucket", "d": "One of a few fixed lengths to which inputs are padded, so that few programs have to be compiled.", "u": "/03_jit", "a": ["buckets"]}
+- {"t": "Fusion", "d": "Merging several operations into one loop, so that memory is read once.", "u": "/12_xla", "a": ["fusions"]}
+- {"t": "Gradient", "d": "For every input number: how much the result changes if it grows a little.", "u": "/04_grad", "a": ["gradients"]}
+- {"t": "Reverse mode", "d": "Computing derivatives from the output backwards. Cheap when there are few outputs.", "u": "/04_grad"}
+- {"t": "Forward mode", "d": "Computing derivatives from the input forwards. Cheap when there are few inputs.", "u": "/04_grad"}
+- {"t": "Straight-through estimator", "d": "Pretending on the way back that rounding did nothing, so that a rounded net can learn.", "u": "/04_grad"}
+- {"t": "Batch", "d": "Several examples processed together.", "u": "/05_vmap", "a": ["batches"]}
+- {"t": "Key", "d": "The explicit state of JAX's random generator. The same key gives the same numbers.", "u": "/06_random", "a": ["keys"]}
+- {"t": "Unrolled", "d": "A loop written out as one copy of its body per round.", "u": "/07_control_flow"}
+- {"t": "Carry", "d": "The state that a scan passes from one round to the next.", "u": "/07_control_flow"}
+- {"t": "Pytree", "d": "Any nesting of lists, tuples, dictionaries and registered classes with arrays at the ends.", "u": "/08_pytrees", "a": ["pytrees"]}
+- {"t": "Leaf", "d": "What sits at the ends of a pytree, usually an array.", "u": "/08_pytrees", "a": ["leaves"]}
+- {"t": "Donation", "d": "Promising not to use an argument again, so that its memory can hold the result.", "u": "/09_training"}
+- {"t": "Ref", "d": "A box that holds an array and can be written to. JAX's mutable array type.", "u": "/09_training", "a": ["refs"]}
+- {"t": "Module", "d": "An object that holds weights and knows how to use them.", "u": "/10_flax", "a": ["modules"]}
+- {"t": "Optimizer", "d": "The rule that turns gradients into changes of the weights.", "u": "/10_flax", "a": ["optimizers"]}
+- {"t": "Checkpoint", "d": "A saved copy of weights and optimizer state.", "u": "/10_flax", "a": ["checkpoints"]}
+- {"t": "StableHLO", "d": "A versioned language of tensor operations that JAX, PyTorch/XLA and TensorFlow can write and many compilers can read.", "u": "/12_xla"}
+- {"t": "HLO", "d": "XLA's internal language. The optimized program is printed in it.", "u": "/12_xla"}
+- {"t": "XLA", "d": "The compiler underneath JAX.", "u": "/12_xla"}
+- {"t": "PJRT", "d": "The interface between JAX and a device. Chip makers plug in here.", "u": "/12_xla"}
+- {"t": "bfloat16", "d": "A 16-bit number with the range of float32 and less precision.", "u": "/13_precision"}
+- {"t": "Accumulator", "d": "The running total in a sum of many products.", "u": "/13_precision"}
+- {"t": "Scale", "d": "The number that turns a small integer back into a real value.", "u": "/13_precision", "a": ["scales"]}
+- {"t": "Roofline", "d": "A chart that shows whether arithmetic or memory limits a program.", "u": "/14_performance"}
+- {"t": "Rematerialization", "d": "Throwing values away and computing them again when they are needed.", "u": "/14_performance"}
+- {"t": "Mesh", "d": "The devices arranged in a grid whose axes have names.", "u": "/15_sharding", "a": ["meshes"]}
+- {"t": "PartitionSpec", "d": "Says for each axis of an array along which axis of the mesh it is cut.", "u": "/15_sharding"}
+- {"t": "Sharding", "d": "How an array is spread over devices.", "u": "/15_sharding", "a": ["shardings"]}
+- {"t": "Shardy", "d": "The part of XLA that decides which device computes what.", "u": "/15_sharding"}
+- {"t": "FSDP", "d": "Fully sharded data parallelism: batch, weights and optimizer state are all cut into pieces.", "u": "/15_sharding"}
+- {"t": "Collective", "d": "A message pattern in which all devices take part, such as all-reduce.", "u": "/16_shard_map", "a": ["collectives"]}
+- {"t": "Kernel", "d": "A small program that carries out one operation on the device.", "u": "/17_kernels", "a": ["kernels"]}
+- {"t": "Pallas", "d": "JAX's language for writing kernels in Python.", "u": "/17_kernels"}
+- {"t": "Symbolic dimension", "d": "A size that is left open in an exported program.", "u": "/18_export", "a": ["symbolic dimensions"]}
