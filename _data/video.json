@@ -1,0 +1,56 @@
+{
+ "title": "Fifty times faster, and four ways to lose it",
+ "seconds": 180,
+ "scenes": [
+  {
+   "start": 0.0,
+   "h": "A slow program",
+   "text": "This is a training step for a small neural network, written in JAX. It takes six point seven milliseconds. And it should take a fiftieth of that. Let's make it fast. And then let's look at the four ways to lose that speed again without noticing."
+  },
+  {
+   "start": 15.97,
+   "h": "One line",
+   "text": "The fix is one line. You wrap the step in jit. And now it takes point one four milliseconds. Nothing else has changed. So what happened?"
+  },
+  {
+   "start": 26.14,
+   "h": "The punched cards",
+   "text": "JAX runs your function once. But without any numbers in it, only their shapes. While it runs, JAX writes down every operation. Like a loom that is told by punched cards what to weave. From then on, your Python isn't used any more. Only the cards are."
+  },
+  {
+   "start": 45.2,
+   "h": "The first call",
+   "text": "The first way to lose it is to measure the wrong thing. The first call has to punch the cards and compile them. Here that takes forty-five milliseconds. The second call takes a quarter of one. So call it once to warm up, and then wait for the result with block until ready. Otherwise you only time how fast JAX can say, I'm on it."
+  },
+  {
+   "start": 64.91,
+   "h": "A new shape",
+   "text": "The second way. Cards only fit one shape. Three numbers, and JAX traces once. Three other numbers, and it uses the same cards. But four numbers? A new set. Another data type? A new set again. If every batch in your data has another length, you're compiling all day. So pad them to a few fixed sizes."
+  },
+  {
+   "start": 88.78,
+   "h": "Loops over examples",
+   "text": "The third way is a Python loop over your examples. A thousand and twenty-four pictures, one call each. Seventeen point six milliseconds. With vmap you write the function for one picture, and JAX turns it into a function for all of them. Same answers, a hundred and twenty-five times faster."
+  },
+  {
+   "start": 107.73,
+   "h": "Keys",
+   "text": "The fourth one doesn't cost you speed. It costs you your result. Random numbers in JAX need a key. Use the same key twice, and you get the same numbers twice. Not similar. The same. Your dropout is the same in every step, and nothing warns you. So split the key every time. Or switch on the check that turns it into an error."
+  },
+  {
+   "start": 128.31,
+   "h": "Eight chips",
+   "text": "And because the program is just a list of steps, JAX can cut it up. You say where an array should live. The compiler works out which chip has to send what to whom. The same code runs on one processor, on eight, or on a few thousand."
+  },
+  {
+   "start": 142.96,
+   "h": "Trading time for memory",
+   "text": "One last trick, for when memory runs out. Going backwards, JAX needs all the values from the way forwards. For this network that's four hundred and sixteen megabytes. With checkpoint you throw most of them away and compute them again when they're needed. A hundred and seventy-two megabytes, for a third more work."
+  },
+  {
+   "start": 161.47,
+   "h": "The pattern",
+   "text": "So. Trace once, keep the shapes fixed, let vmap do the loops, and never use a key twice. That's most of what there is to know. The rest is in the guide, with every example run and every number measured. Thanks for watching."
+  }
+ ]
+}
