@@ -1,0 +1,40 @@
+title: Fifty times faster, and four ways to lose it
+voice: peter_yearsley
+pace: 0.95
+look: { bg: "#1D1250", ink: "#F3F0FF", dim: "#B3A8E6", acc: "#FFD24D", good: "#8FE3CF", bad: "#FF9A8F", panel: "#2B1D70", head: "Bricolage Grotesque", mono: "JetBrains Mono" }
+scenes:
+  - h: A slow program
+    shot: loom
+    say: ["This is a training step for a small neural network, written in JAX.", "It takes six point seven milliseconds. And it should take a fiftieth of that.", "Let's make it fast. And then let's look at the four ways to lose that speed again without noticing."]
+    show: [{ at: 1, big: "6.7 ms", s: "per training step" }, { at: 2, title: "Fifty times faster", s: "and four ways to lose it again" }]
+  - h: One line
+    say: ["The fix is one line. You wrap the step in jit.", "And now it takes point one four milliseconds.", "Nothing else has changed. So what happened?"]
+    show: [{ at: 0, code: "@jax.jit\ndef step(params, x, y):\n    loss, g = jax.value_and_grad(loss_fn)(params, x, y)\n    return jax.tree.map(lambda p, g: p - 0.1 * g, params, g), loss", hl: [0] }, { at: 1, bars: [["Step by step", 6.7, bad], ["With jit", 0.14, good]], max: 7, unit: " ms" }]
+  - h: The punched cards
+    shot: cards
+    say: ["JAX runs your function once. But without any numbers in it, only their shapes.", "While it runs, JAX writes down every operation. Like a loom that is told by punched cards what to weave.", "From then on, your Python isn't used any more. Only the cards are."]
+    show: [{ at: 0, big: "Once", s: "is how often your Python runs" }]
+  - h: The first call
+    say: ["The first way to lose it is to measure the wrong thing.", "The first call has to punch the cards and compile them. Here that takes forty-five milliseconds. The second call takes a quarter of one.", "So call it once to warm up, and then wait for the result with block until ready. Otherwise you only time how fast JAX can say, I'm on it."]
+    show: [{ at: 1, bars: [["First call", 45.5, bad], ["Second call", 0.24, good]], max: 48, unit: " ms" }, { at: 2, code: "f(x).block_until_ready()          # warm up\nt = time.perf_counter()\nf(x).block_until_ready()          # now measure", hl: [2] }]
+  - h: A new shape
+    say: ["The second way. Cards only fit one shape.", "Three numbers, and JAX traces once. Three other numbers, and it uses the same cards.", "But four numbers? A new set. Another data type? A new set again.", "If every batch in your data has another length, you're compiling all day. So pad them to a few fixed sizes."]
+    show: [{ at: 1, code: "f(jnp.ones(3))     # traced 1 time\nf(jnp.zeros(3))    # traced 1 time" }, { at: 2, code: "f(jnp.ones(3))     # traced 1 time\nf(jnp.zeros(3))    # traced 1 time\nf(jnp.ones(4))     # traced 2 times\nf(jnp.ones(3, jnp.bfloat16))   # 3 times", hl: [2, 3] }]
+  - h: Loops over examples
+    shot: batch
+    say: ["The third way is a Python loop over your examples.", "A thousand and twenty-four pictures, one call each. Seventeen point six milliseconds.", "With vmap you write the function for one picture, and JAX turns it into a function for all of them.", "Same answers, a hundred and twenty-five times faster."]
+    show: [{ at: 1, big: "17.6 ms", s: "with a loop" }, { at: 3, big: "0.14 ms", s: "with vmap" }]
+  - h: Keys
+    say: ["The fourth one doesn't cost you speed. It costs you your result.", "Random numbers in JAX need a key. Use the same key twice, and you get the same numbers twice. Not similar. The same.", "Your dropout is the same in every step, and nothing warns you.", "So split the key every time. Or switch on the check that turns it into an error."]
+    show: [{ at: 1, code: "key = jax.random.key(0)\njax.random.normal(key)     # 1.6226\njax.random.normal(key)     # 1.6226", hl: [1, 2] }, { at: 3, code: "key, sub = jax.random.split(key)\njax.random.normal(sub)\n\njax.config.update(\"jax_debug_key_reuse\", True)", hl: [0, 4] }]
+  - h: Eight chips
+    shot: chips
+    say: ["And because the program is just a list of steps, JAX can cut it up.", "You say where an array should live. The compiler works out which chip has to send what to whom.", "The same code runs on one processor, on eight, or on a few thousand."]
+    show: [{ at: 1, code: "x = jax.device_put(x, NamedSharding(mesh, P(\"data\")))" }]
+  - h: Trading time for memory
+    say: ["One last trick, for when memory runs out.", "Going backwards, JAX needs all the values from the way forwards. For this network that's four hundred and sixteen megabytes.", "With checkpoint you throw most of them away and compute them again when they're needed.", "A hundred and seventy-two megabytes, for a third more work."]
+    show: [{ at: 1, bars: [["Keep everything", 416, bad]], max: 440, unit: " MB" }, { at: 3, bars: [["Keep everything", 416, bad], ["With checkpoint", 172, good]], max: 440, unit: " MB" }]
+  - h: The pattern
+    shot: cloth
+    say: ["So. Trace once, keep the shapes fixed, let vmap do the loops, and never use a key twice.", "That's most of what there is to know. The rest is in the guide, with every example run and every number measured.", "Thanks for watching."]
+    show: [{ at: 1, title: "JAX Essentials, the guide", s: "divine-benevolence.github.io/jax-essentials" }]

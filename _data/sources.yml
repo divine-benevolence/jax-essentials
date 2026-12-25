@@ -61,3 +61,7 @@ checkpoint-paper: {"title": "Training deep nets with sublinear memory cost", "ur
 ring-attention: {"title": "Ring attention with blockwise transformers for near-infinite context", "url": "https://arxiv.org/abs/2310.01889", "by": "Liu, Zaharia and Abbeel", "year": 2023, "kind": "Papers"}
 flash-attention: {"title": "FlashAttention", "url": "https://arxiv.org/abs/2205.14135", "by": "Dao and others", "year": 2022, "kind": "Papers"}
 jacquard: {"title": "Jacquard machine", "url": "https://en.wikipedia.org/wiki/Jacquard_machine", "by": "Wikipedia", "kind": "Background"}
+pocket-tts: {"title": "Pocket TTS, the voice of the film", "url": "https://github.com/kyutai-labs/pocket-tts", "by": "Kyutai", "year": 2026, "kind": "The film", "note": "Speech model, weights under CC BY 4.0."}
+tts-voices: {"title": "Voices for the speech model: Peter Yearsley", "url": "https://huggingface.co/kyutai/tts-voices", "by": "Kyutai", "kind": "The film", "note": "The recording of the reader is in the public domain."}
+blender: {"title": "Blender, with the Cycles renderer", "url": "https://www.blender.org/", "by": "Blender Foundation", "kind": "The film"}
+ffmpeg: {"title": "FFmpeg", "url": "https://ffmpeg.org/", "kind": "The film"}
