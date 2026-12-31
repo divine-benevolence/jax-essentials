@@ -102,6 +102,8 @@ after the first link only [ 0.6 -0.8]
 
 <div class="lab" data-lab="chain"></div>
 
+<details class="walk" id="walk-adamw" data-walk="train/adamw"><summary>AdamW: two running averages for every weight</summary></details>
+
 ## Keeping the result
 
 ```python

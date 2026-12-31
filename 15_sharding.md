@@ -86,6 +86,8 @@ g float32[16,32@model]
 
 <figure class="plate" data-fig="matmul"><figcaption><b>Why the first product is free and the second is not.</b> Shaded: what one device holds.</figcaption></figure>
 
+<details class="walk" id="walk-tensorpar" data-walk="train/tensorpar"><summary>Tensor parallelism: cut the matrix, not the batch</summary></details>
+
 ## Or let the compiler decide
 
 In **auto** mode you give shardings for inputs and, if you like, outputs. The compiler fills in the rest. This is how most code from before 2026 works.

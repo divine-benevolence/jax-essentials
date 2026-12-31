@@ -76,6 +76,8 @@ print(table.shape); print(table.round(2))
 
 <div class="lab" data-lab="axes"></div>
 
+<details class="walk" id="walk-strides" data-walk="sys/strides"><summary>Strides and broadcasting: a tensor is a list and a rule</summary></details>
+
 ## One gradient per example
 
 A training step averages the gradients of the batch. Sometimes you want them apart: to find the examples that pull hardest, to clip each one for differential privacy, or to measure gradient noise.

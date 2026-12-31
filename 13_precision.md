@@ -97,6 +97,10 @@ bfloat16: 0.0023
 
 <figure class="plate" data-fig="prec"><figcaption><b>The price of fewer bits</b>, for one product of two random 256 × 256 matrices, recorded on the machine that built this page. A net tolerates more than this suggests, because its later layers average much of the error away.</figcaption></figure>
 
+<details class="walk" id="walk-minmax" data-walk="calib/minmax"><summary>Min–max, per tensor: a conv weight from float32 to int8</summary></details>
+
+<details class="walk" id="walk-intconv" data-walk="calib/intconv"><summary>PTQ end to end: one convolution executed with integers only</summary></details>
+
 ## Formats that carry their own scale
 
 The newest accelerators work on **blocks**: 32 numbers of 4 bits that share one 8-bit scale. The OCP standard calls this format MXFP4. JAX offers it through `jax.nn.scaled_dot_general` with the configuration `"mxfp4"`, and version 0.12.2 added `jax.lax.dot_general_ext`, whose `BlockScaling` argument passes the scales to the hardware. On chips without support both fall back to ordinary arithmetic, so the code runs everywhere and is fast in a few places.
@@ -104,3 +108,5 @@ The newest accelerators work on **blocks**: 32 numbers of 4 bits that share one 
 <div class="note" markdown="1">
 **You rarely write this yourself.** For models there are libraries: Qwix quantizes Flax and other JAX models for training and serving, and [Quantization](https://divine-benevolence.github.io/quantization/) explains the methods that choose the scales well.
 </div>
+
+<details class="walk" id="walk-fp4" data-walk="qat/fp4"><summary>Block-scaled FP4: MXFP4 and NVFP4</summary></details>

@@ -105,6 +105,8 @@ same as the full 64 x 64 product: True
 
 This is the skeleton of **ring attention**, which spreads very long contexts over many devices.
 
+<details class="walk" id="walk-allreduce" data-walk="train/allreduce"><summary>Ring all-reduce: everyone gets the sum, nobody waits for a leader</summary></details>
+
 ## Many machines
 
 On a cluster every machine runs the same script. One line at the top connects them:

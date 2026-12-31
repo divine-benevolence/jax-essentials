@@ -92,6 +92,8 @@ Hessian times vector [-2.553859 -9.629925  8.23344 ]
 
 The last lines compute a second derivative times a vector without ever building the matrix of second derivatives. It is forward mode applied to reverse mode, in one line, because both are ordinary functions.
 
+<details class="walk" id="walk-autodiff" data-walk="sys/autodiff"><summary>Forward and reverse mode: two ways through the same graph</summary></details>
+
 ## Your own derivative
 
 Rounding is a staircase. Its slope is zero almost everywhere, so a net that rounds its weights learns nothing. **Quantization-aware training** cheats on purpose: round on the way forward, and pretend on the way back that nothing happened.

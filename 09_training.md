@@ -60,6 +60,8 @@ after   loss 0.106  accuracy 0.967
 
 Twenty passes over 1,437 pictures, 440 steps. Compiled, a step takes about 0.14 milliseconds on this machine. The same step without `jit` takes 6.7 milliseconds, nearly fifty times as long, because the net is so small that starting the operations costs more than doing them.
 
+<details class="walk" id="walk-adamw" data-walk="train/adamw"><summary>AdamW: two running averages for every weight</summary></details>
+
 ## A loop that does not wait
 
 The device works while Python runs ahead. One careless line removes this advantage: anything that turns an array into a Python number has to wait.

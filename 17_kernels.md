@@ -28,6 +28,8 @@ src: [jax-pallas, jax-ffi, jax-changelog, flash-attention, jax-scaling-book]
 
 A kernel is a loop over blocks: copy a block into fast memory, compute on it, copy the result back. On TPUs all three happen at the same time for different blocks, like a bucket chain.
 
+<details class="walk" id="walk-gemm" data-walk="sys/gemm"><summary>Tiled matrix product: finish a block while it is in the cache</summary></details>
+
 ## Pallas
 
 The kernel is a Python function that receives references to blocks. Reading and writing with `[...]` moves data between references and values. `BlockSpec` says which block belongs to which step of the grid.
